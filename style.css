@@ -1,0 +1,210 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", "Hiragino Sans", sans-serif;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  transition: background 0.6s ease;
+}
+
+body.mode-short {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+body.mode-long {
+  background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+}
+
+.app {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  padding: 32px 40px;
+  width: 380px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  color: #4a3728;
+}
+
+h2 {
+  font-size: 18px;
+  color: #4a3728;
+  margin: 16px 0 12px;
+}
+
+.modes {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #888;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mode-btn.active {
+  background: #ff7e5f;
+  color: #fff;
+  font-weight: bold;
+}
+
+.timer-circle {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 20px;
+}
+
+.timer-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-circle circle {
+  fill: none;
+  stroke-width: 7;
+}
+
+.timer-circle .bg {
+  stroke: #f0e0d8;
+}
+
+.timer-circle .progress {
+  stroke: #ff7e5f;
+  stroke-linecap: round;
+  stroke-dasharray: 282.6;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s linear, stroke 0.3s;
+}
+
+body.mode-short .timer-circle .progress { stroke: #38a3a5; }
+body.mode-long .timer-circle .progress { stroke: #57a773; }
+body.mode-short .mode-btn.active { background: #38a3a5; }
+body.mode-long .mode-btn.active { background: #57a773; }
+
+.time-display {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: 700;
+  color: #4a3728;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.controls button {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#startBtn {
+  background: #ff7e5f;
+  color: #fff;
+}
+
+#resetBtn {
+  background: #eee;
+  color: #555;
+}
+
+.session-count {
+  font-size: 14px;
+  color: #777;
+}
+
+hr {
+  margin: 24px 0;
+  border: none;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+
+#taskForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#taskInput {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+#taskForm button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #4a3728;
+  color: #fff;
+  cursor: pointer;
+}
+
+#taskList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+#taskList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+#taskList li.done span {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+#taskList li span {
+  flex: 1;
+}
+
+#taskList li button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #c33;
+  font-size: 14px;
+}
